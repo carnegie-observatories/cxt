@@ -32,6 +32,7 @@
  *  4.065             CBX_Top_WindowExt()
  *  4.070 2015-02-02  handle WM close event [CCB]
  *  4.080 2016-12-08  CBX_CreateAutoOutput_Ext(),CBX_CreateAutoEdit_Ext() [CCB]
+ *  4.090 2026-12-20  CBX_SetGreys(): the two greys of the widgets
  *
  * http://tronche.com/gui/x/xlib/events/processing-overview.html
  *
@@ -602,6 +603,31 @@ void CBX_IconifyMainWindow(MainWindow* mw)
   (void)CBX_Lock(0);
   XIconifyWindow(mw->disp,mw->win,mw->screen);
   XFlush(mw->disp);
+  CBX_Unlock();
+}
+
+/* ---------------------------------------------------------------- */
+
+/* Replace the application's two greys: 'grey' (main windows, menus,
+ * list boxes) and 'lightgrey' (output and disabled edit windows, and
+ * what applications draw with app->lgrey).  Call it after CBX_InitXlib()
+ * and before the windows are created: windows that already exist keep
+ * the colours they were made with until they are next redrawn.
+ * A colour that cannot be allocated is left as it was. */
+
+void CBX_SetGreys(u_char gr,u_char gg,u_char gb,u_char lr,u_char lg,u_char lb)
+{
+  XColor col;
+
+  (void)CBX_Lock(0);
+  col.red = 256*gr; col.green = 256*gg; col.blue = 256*gb;
+  if (XAllocColor(cbx_app->disp,cbx_app->cmap,&col)) {
+    cbx_app->grey = grey = col.pixel;
+  }
+  col.red = 256*lr; col.green = 256*lg; col.blue = 256*lb;
+  if (XAllocColor(cbx_app->disp,cbx_app->cmap,&col)) {
+    cbx_app->lgrey = lgrey = col.pixel;
+  }
   CBX_Unlock();
 }
 

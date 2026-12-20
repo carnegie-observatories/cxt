@@ -324,6 +324,7 @@ void     CBX_CloseMainWindow      (MainWindow*);
 void     CXT_RemoveMainWindow     (MainWindow*);
 void     CBX_IconifyMainWindow    (MainWindow*);
 void     CBX_SetMainWindowBackground (MainWindow*,u_char,u_char,u_char);
+void     CBX_SetGreys       (u_char,u_char,u_char,u_char,u_char,u_char);
 void     CBX_SetMainWindowHints   (MainWindow*,XSizeHints*,int,int,int,int);
 void     CBX_SetMainWindowProperties (MainWindow*,const char*,const char*,
                                       XSizeHints*);
